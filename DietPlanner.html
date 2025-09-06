@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NutriAdvisor - Online Nutrition Advisor</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="DietStyle.css">
+
+</head>
+<body>
+  <div class="navbar">
+    <div class="logo">🥗 NutriAdvisor</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1>Personalized Diet Plan</h1>
+    <form id="dietForm" onsubmit="return false;">
+      <label for="name">Name:</label>
+      <input type="text" id="name" placeholder="Enter your name" required />
+
+      <label for="age">Age:</label>
+      <input type="number" id="age" min="5" max="120" placeholder="e.g. 25" required />
+
+      <label for="gender">Gender:</label>
+      <select id="gender" required>
+        <option value="" disabled selected>Select Gender</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select>
+
+      <label for="height">Height (in feet, e.g. 5.6):</label>
+      <input type="number" step="0.1" id="height" min="3" max="8" placeholder="e.g. 5.8" required />
+
+      <label for="weight">Weight (kg):</label>
+      <input type="number" id="weight" min="10" max="300" placeholder="e.g. 70" required />
+
+      <label for="goal">Your Goal:</label>
+      <select id="goal" required>
+        <option value="" disabled selected>Select Goal</option>
+        <option value="gain">Weight Gain</option>
+        <option value="loss">Weight Loss</option>
+        <option value="muscle">Muscle Building</option>
+      </select>
+
+      <button type="submit" onclick="generateDietPlan()">Get Diet Plan</button>
+    </form>
+
+    <div id="dietResult"></div>
+  </div>
+
+  <footer>
+    &copy; 2025 NutriAdvisor. All rights reserved.
+  </footer>
+
+  <script src="dietplan.js">
+  </script>
+</body>
+</html>
